@@ -5,46 +5,58 @@ import {
   ShieldAlert,
   Database,
   FileText,
-  BarChart3,
   Network,
   ShieldCheck,
   Radar,
-  Search,
-  Bug,
   Terminal,
   Box,
   Activity,
+  Server,
+  KeyRound,
+  Route,
+  Cpu,
+  Bot,
+  Layers,
+  Workflow,
 } from "lucide-react";
 import { useSectionReveal } from "@/components/motion/use-section-reveal";
 
 const logos: Record<string, React.ReactNode> = {
-  Wazuh: <ShieldAlert className="w-6 h-6" />,
-  "ELK Stack": <Database className="w-6 h-6" />,
-  Graylog: <FileText className="w-6 h-6" />,
-  Kibana: <BarChart3 className="w-6 h-6" />,
-  pfSense: <Network className="w-6 h-6" />,
-  "Barracuda WAF": <ShieldCheck className="w-6 h-6" />,
-  Wireshark: <Radar className="w-6 h-6" />,
-  Nmap: <Search className="w-6 h-6" />,
-  "Burp Suite": <Bug className="w-6 h-6" />,
-  Python: <Terminal className="w-6 h-6" />,
+  Kafka: <Workflow className="w-6 h-6" />,
+  RabbitMQ: <Layers className="w-6 h-6" />,
   Docker: <Box className="w-6 h-6" />,
-  Grafana: <Activity className="w-6 h-6" />,
+  Proxmox: <Server className="w-6 h-6" />,
+  Traefik: <Route className="w-6 h-6" />,
+  Teleport: <KeyRound className="w-6 h-6" />,
+  "Grafana & Loki": <Activity className="w-6 h-6" />,
+  Zabbix: <Database className="w-6 h-6" />,
+  Wazuh: <ShieldAlert className="w-6 h-6" />,
+  "ELK / Graylog": <FileText className="w-6 h-6" />,
+  pfSense: <Network className="w-6 h-6" />,
+  Barracuda: <ShieldCheck className="w-6 h-6" />,
+  "Switch / Router": <Cpu className="w-6 h-6" />,
+  "Wireshark / Nmap": <Radar className="w-6 h-6" />,
+  "Python / ML": <Terminal className="w-6 h-6" />,
+  "AI Automation": <Bot className="w-6 h-6" />,
 };
 
 const integrations = [
-  { name: "Wazuh", category: "SIEM" },
-  { name: "ELK Stack", category: "SIEM" },
-  { name: "Graylog", category: "SIEM" },
-  { name: "Kibana", category: "SIEM" },
-  { name: "pfSense", category: "Firewall" },
-  { name: "Barracuda WAF", category: "WAF" },
-  { name: "Wireshark", category: "Network" },
-  { name: "Nmap", category: "Network" },
-  { name: "Burp Suite", category: "Web" },
-  { name: "Python", category: "Automation" },
+  { name: "Kafka", category: "Streaming" },
+  { name: "RabbitMQ", category: "Messaging" },
   { name: "Docker", category: "Infra" },
-  { name: "Grafana", category: "Monitoring" },
+  { name: "Proxmox", category: "Virtualization" },
+  { name: "Traefik", category: "Proxy / TLS" },
+  { name: "Teleport", category: "PAM" },
+  { name: "Grafana & Loki", category: "Observability" },
+  { name: "Zabbix", category: "Monitoring" },
+  { name: "Wazuh", category: "SIEM" },
+  { name: "ELK / Graylog", category: "SIEM" },
+  { name: "pfSense", category: "Firewall / IPS" },
+  { name: "Barracuda", category: "WAF" },
+  { name: "Switch / Router", category: "OSI / Net" },
+  { name: "Wireshark / Nmap", category: "Forensics" },
+  { name: "Python / ML", category: "R&D" },
+  { name: "AI Automation", category: "Claude / Codex" },
 ];
 
 export function IntegrationsSection() {
@@ -71,7 +83,7 @@ export function IntegrationsSection() {
         </h2>
 
         <p data-reveal className="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg mx-auto">
-          Hands-on with 12+ SIEM, network defense, and monitoring tools across SOC labs, internships, and coursework.
+          Hands-on with 16+ infrastructure, networking, SIEM, and AI automation platforms across production operations, SOC work, and R&amp;D.
         </p>
       </div>
 
@@ -153,9 +165,9 @@ export function IntegrationsSection() {
         <div data-reveal className="flex flex-wrap items-center justify-between gap-8 pt-12 border-t border-foreground/10 pb-32 lg:pb-40">
           <div className="flex flex-wrap gap-12">
             {[
-              { value: "12+", label: "Tools & platforms" },
-              { value: "SIEM", label: "Core focus" },
-              { value: "Lab-tested", label: "Real-time practice" },
+              { value: "16+", label: "Core platforms" },
+              { value: "Multi-domain", label: "Infra, Net, SOC, AI" },
+              { value: "Prod & Lab", label: "Battle-tested" },
             ].map((stat) => (
               <div key={stat.label} className="flex items-baseline gap-3">
                 <span className="text-3xl font-display">{stat.value}</span>

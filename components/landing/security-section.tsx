@@ -7,31 +7,31 @@ import { useSectionReveal } from "@/components/motion/use-section-reveal";
 const securityFeatures = [
   {
     icon: Lock,
-    title: "Brute-force login triage",
-    description: "Repeated failed authentication or unusual source pattern.",
+    title: "Incident response & triage",
+    description: "End-to-end alert validation, log/network forensics, containment, and clear handoff timelines.",
     image: "/images/isolated.jpg",
   },
   {
     icon: Shield,
-    title: "WAF web attack review",
-    description: "XSS, SQLi, upload bypass, or high-frequency suspicious requests.",
+    title: "Zero-exposure infrastructure",
+    description: "Teleport PAM, Traefik TLS/DNS routing, Pangolin tunnels, and CIS Benchmarks Linux hardening.",
     image: "/images/encrypted.jpg",
   },
   {
     icon: Eye,
-    title: "Firewall log investigation",
-    description: "Denied traffic spikes, unusual port access, exposed services.",
+    title: "OSI & perimeter defense",
+    description: "Switch/router segmentation, pfSense & Barracuda firewall rules, and packet-level Wireshark analysis.",
     image: "/images/audit.jpg",
   },
   {
     icon: FileCheck,
-    title: "Monitoring gap review",
-    description: "Dashboard blind spots, missing alert context, noisy rules.",
+    title: "AI automation & R&D",
+    description: "Python scripting, Claude Code / Codex CLI workflows, and ML anomaly detection for rapid investigation.",
     image: "/images/permissions.jpg",
   },
 ];
 
-const certifications = ["CCNA", "CyberOps", "SSCP", "Ethical Hacker"];
+const certifications = ["CCNA", "CyberOps", "Ethical Hacker", "ISC2 SSCP"];
 
 export function SecuritySection() {
   const [activeFeature, setActiveFeature] = useState(0);
@@ -67,7 +67,7 @@ export function SecuritySection() {
           {/* Description — below title */}
           <div data-reveal>
             <p className="text-xl text-muted-foreground leading-relaxed max-w-2xl">
-              Repeatable playbooks turn raw alerts into evidence-backed decisions — tested in lab environments before they matter in production.
+              Repeatable engineering and incident response playbooks — combining hardened infrastructure, OSI network defense, SIEM correlation, and AI-accelerated automation.
             </p>
           </div>
         </div>
@@ -98,10 +98,10 @@ export function SecuritySection() {
             </div>
             
             <div className="relative z-10">
-              <span className="font-mono text-sm text-muted-foreground">Analyst workflow</span>
+              <span className="font-mono text-sm text-muted-foreground">Operational playbooks</span>
               <div className="mt-8">
                 <span className="text-7xl lg:text-8xl font-display">4</span>
-                <span className="block text-muted-foreground mt-2">Playbooks documented</span>
+                <span className="block text-muted-foreground mt-2">Core engineering &amp; IR flows</span>
               </div>
             </div>
             

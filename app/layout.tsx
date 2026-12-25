@@ -1,69 +1,73 @@
-import React from "react"
-import type { Metadata } from 'next'
-import { Instrument_Sans, Instrument_Serif, JetBrains_Mono } from 'next/font/google'
-import { CommandPalette } from '@/components/command-palette'
-import { ChatWidget } from '@/components/chat-widget'
-import { ScrollProgress } from '@/components/landing/scroll-progress'
-import { SmoothScrollProvider } from '@/components/motion/smooth-scroll-provider'
-import './globals.css'
+import React from "react";
+import type { Metadata } from "next";
+import { Barlow_Condensed, Geist, Geist_Mono } from "next/font/google";
+import { CommandPalette } from "@/components/command-palette";
+import { ChatWidget } from "@/components/chat-widget";
+import "./globals.css";
 
-const instrumentSans = Instrument_Sans({ 
+const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  variable: '--font-instrument'
+  weight: ["600", "700", "800"],
+  variable: "--font-barlow-condensed",
 });
 
-const instrumentSerif = Instrument_Serif({ 
+const geist = Geist({
   subsets: ["latin"],
-  weight: "400",
-  variable: '--font-instrument-serif'
+  variable: "--font-geist",
 });
 
-const jetbrainsMono = JetBrains_Mono({ 
+const geistMono = Geist_Mono({
   subsets: ["latin"],
-  variable: '--font-jetbrains'
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://portfolio.tinyly90891.workers.dev'),
-  title: 'Pham Minh Tuan — SOC / Blue Team Security Engineer',
-  description: 'Blue Team mindset, log-driven detection. SOC Tier 1 candidate with hands-on experience in SIEM monitoring, alert triage, firewall/WAF configuration, and log-driven investigation.',
-  generator: 'v0.app',
-}
+  metadataBase: new URL("https://portfolio.tinyly90891.workers.dev"),
+  title: "Pham Minh Tuan — Cybersecurity, Systems & Infrastructure Engineer",
+  description:
+    "Cybersecurity, Systems & Infrastructure Engineer with hands-on experience in production Linux/Proxmox/Kafka infrastructure, OSI networking, SOC & Incident Response, AI automation & scripting, and security R&D.",
+};
 
 const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Pham Minh Tuan",
-  jobTitle: "Security Engineer Fresher — SOC / Blue Team",
+  jobTitle: "Cybersecurity, Systems & Infrastructure Engineer",
   url: "https://portfolio.tinyly90891.workers.dev",
   email: "mailto:tinyly90891@gmail.com",
+  telephone: "+84981052217",
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Ho Chi Minh City",
+    addressCountry: "VN",
+  },
   sameAs: [
     "https://github.com/TuanSOC",
     "https://www.linkedin.com/in/tuan-pham-8abb3a335/",
   ],
-}
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${barlowCondensed.variable} ${geist.variable} ${geistMono.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
       </head>
-      <body className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}>
-        <SmoothScrollProvider>
-          <ScrollProgress />
-          {children}
-          <CommandPalette />
-          <ChatWidget />
-        </SmoothScrollProvider>
+      <body className="font-sans bg-background text-foreground antialiased">
+        {children}
+        <CommandPalette />
+        <ChatWidget />
       </body>
     </html>
-  )
+  );
 }

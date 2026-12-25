@@ -7,27 +7,35 @@ import { useSectionReveal } from "@/components/motion/use-section-reveal";
 const features = [
   {
     number: "01",
-    title: "SIEM & Log Analysis",
-    description: "Investigate alerts across ELK, Graylog, Kibana, and Wazuh. Parse logs with regex, correlate events, and reduce noise before escalation.",
-    stats: { value: "8", label: "SIEM tools & platforms" },
+    title: "System & Infrastructure",
+    description:
+      "Architect and operate production infrastructure: Kafka & RabbitMQ log streaming pipelines, Docker & Proxmox VM lifecycles, Traefik TLS/DNS routing, Pangolin zero-exposure tunnels, Teleport PAM, and Grafana Alloy + Loki / Zabbix observability.",
+    stats: { value: "8+", label: "production infra & observability platforms" },
+    tags: ["Kafka", "RabbitMQ", "Docker", "Proxmox", "Traefik", "Pangolin", "Teleport PAM", "Grafana & Zabbix"],
   },
   {
     number: "02",
-    title: "Network & Security",
-    description: "Configure pfSense and Barracuda WAF, review OWASP Top 10 risks, and run vulnerability assessments against real attack traffic.",
-    stats: { value: "8", label: "network & security skills" },
+    title: "Networking & OSI Defense",
+    description:
+      "Grounded in the OSI model, switching & routing (Switch/Router), and packet-level traffic analysis. Configure pfSense & Barracuda firewall/WAF rules, audit Linux hosts against CIS Benchmarks, and trace network anomalies with Wireshark & Nmap.",
+    stats: { value: "L1–L7", label: "OSI, switching, routing & firewall" },
+    tags: ["OSI Model", "Switch / Router", "pfSense", "Barracuda", "Wireshark", "CIS Hardening"],
   },
   {
     number: "03",
-    title: "Offensive & Defensive Tooling",
-    description: "Hands-on with Wireshark, Nmap, Burp Suite, Metasploit, and digital forensics to understand both sides of an attack.",
-    stats: { value: "8", label: "tools in daily use" },
+    title: "SOC & Incident Response",
+    description:
+      "Monitor and correlate logs across ELK/Kibana, Wazuh, Graylog, and Grafana Loki. Execute end-to-end alert triage, incident handling, digital & network forensics, and Linux triage to separate real threats from noise.",
+    stats: { value: "4+", label: "SIEM & forensic pipelines" },
+    tags: ["ELK / Kibana", "Wazuh", "Graylog", "Incident Response", "Digital Forensics", "Linux Triage"],
   },
   {
     number: "04",
-    title: "Automation & Scripting",
-    description: "Write Python scripts that parse logs, trigger SMTP/API alerts, and turn repetitive triage checks into repeatable workflows.",
-    stats: { value: "4", label: "automation skills" },
+    title: "AI Automation, Scripting & R&D",
+    description:
+      "Leverage Python, ML anomaly detection (Isolation Forest, Autoencoder — ROC-AUC 0.92), and AI-assisted workflows (Claude Code, Codex CLI) to accelerate log investigation, operational scripting, and end-to-end security R&D prototyping.",
+    stats: { value: "0.92", label: "ROC-AUC unsupervised ML R&D" },
+    tags: ["Python", "Scikit-learn", "Claude Code", "Codex CLI", "Automation", "Security R&D"],
   },
 ];
 
@@ -147,17 +155,17 @@ export function FeaturesSection() {
             <div className="lg:col-span-7">
               <span className="inline-flex items-center gap-3 text-sm font-mono text-muted-foreground mb-6">
                 <span className="w-12 h-px bg-foreground/30" />
-                Skills
+                Capabilities
               </span>
               <h2 className="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9]">
-                <SplitReveal>Security</SplitReveal>
+                <SplitReveal>Cross-domain</SplitReveal>
                 <br />
-                <SplitReveal className="text-muted-foreground" delay={0.1}>skillset.</SplitReveal>
+                <SplitReveal className="text-muted-foreground" delay={0.1}>capabilities.</SplitReveal>
               </h2>
             </div>
             <div className="lg:col-span-5 lg:pb-4">
               <p data-reveal className="text-xl text-muted-foreground leading-relaxed">
-                Hands-on capability across SIEM monitoring, network defense, offensive/defensive tooling, and automation — built through labs, internships, and coursework.
+                Built across production infrastructure, OSI networking, SOC &amp; incident response, AI-accelerated automation, and hands-on R&amp;D — not limited to a single silo.
               </p>
             </div>
           </div>
@@ -165,25 +173,35 @@ export function FeaturesSection() {
 
         {/* Bento Grid Layout */}
         <div className="grid lg:grid-cols-12 gap-4 lg:gap-6">
-          {/* Large feature card */}
+          {/* Large feature card — Pillar 01 */}
           <div
             data-reveal
-            className="lg:col-span-12 relative bg-black border border-foreground/10 min-h-[500px] overflow-hidden group flex"
+            className="lg:col-span-12 relative bg-black border border-foreground/10 min-h-[460px] overflow-hidden group flex"
           >
             {/* Left: text content */}
-            <div className="relative flex-1 p-8 lg:p-12 bg-black">
+            <div className="relative flex-1 p-8 lg:p-12 bg-black text-white">
               <ParticleVisualization />
               <div className="relative z-10">
-                <span className="font-mono text-sm text-muted-foreground">{features[0].number}</span>
+                <span className="font-mono text-sm text-white/50">{features[0].number}</span>
                 <h3 className="text-3xl lg:text-4xl font-display mt-4 mb-6 group-hover:translate-x-2 transition-transform duration-500">
                   {features[0].title}
                 </h3>
-                <p className="text-lg text-muted-foreground leading-relaxed max-w-md mb-8">
+                <p className="text-lg text-white/65 leading-relaxed max-w-xl mb-8">
                   {features[0].description}
                 </p>
+                <div className="flex flex-wrap gap-2 mb-8">
+                  {features[0].tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 border border-white/15 text-xs font-mono text-white/70"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
                 <div>
                   <span className="text-5xl lg:text-6xl font-display">{features[0].stats.value}</span>
-                  <span className="block text-sm text-muted-foreground font-mono mt-2">{features[0].stats.label}</span>
+                  <span className="block text-sm text-white/50 font-mono mt-2">{features[0].stats.label}</span>
                 </div>
               </div>
             </div>
@@ -201,6 +219,39 @@ export function FeaturesSection() {
               <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-transparent" />
             </div>
           </div>
+
+          {/* Pillars 02, 03, 04 */}
+          {features.slice(1).map((feature) => (
+            <div
+              key={feature.number}
+              data-reveal
+              className="lg:col-span-4 p-8 lg:p-10 border border-foreground/10 bg-foreground/[0.02] hover:border-foreground/30 transition-colors duration-300 flex flex-col justify-between gap-8 group"
+            >
+              <div>
+                <span className="font-mono text-sm text-muted-foreground">{feature.number}</span>
+                <h3 className="text-2xl lg:text-3xl font-display mt-3 mb-4 group-hover:translate-x-1 transition-transform duration-300">
+                  {feature.title}
+                </h3>
+                <p className="text-sm lg:text-base text-muted-foreground leading-relaxed mb-6">
+                  {feature.description}
+                </p>
+                <div className="flex flex-wrap gap-1.5">
+                  {feature.tags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-1 border border-foreground/10 text-xs font-mono text-muted-foreground"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="pt-6 border-t border-foreground/10">
+                <span className="text-4xl font-display">{feature.stats.value}</span>
+                <span className="block text-xs text-muted-foreground font-mono mt-1">{feature.stats.label}</span>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

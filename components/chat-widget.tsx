@@ -1,8 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { MessageCircle, Send } from "lucide-react";
-import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
+import { MessageSquare, Send } from "lucide-react";
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetDescription,
+} from "@/components/ui/sheet";
 
 interface Message {
   role: "user" | "assistant";
@@ -11,15 +17,14 @@ interface Message {
 
 const MAX_INPUT_LENGTH = 500;
 const MAX_HISTORY = 6;
-const TYPE_CHUNK_MS = 18; // client-side reveal speed (per word), purely cosmetic
+const TYPE_CHUNK_MS = 18;
 
 const SUGGESTED_PROMPTS = [
-  "What's Tuan's SOC experience?",
-  "Tell me about the WAF project",
-  "How can I contact him?",
+  "What's Tuan's infrastructure & system experience?",
+  "Tell me about the AI threat detection R&D project",
+  "Can he handle both SOC/IR and Systems roles?",
 ];
 
-/** Fetches the full reply, then reveals it word by word for a lightweight typing effect. */
 async function fetchReply(messages: Message[], onWord: (soFar: string) => void) {
   const res = await fetch("/api/chat", {
     method: "POST",
@@ -78,30 +83,39 @@ export function ChatWidget() {
   return (
     <>
       <button
+        type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open AI chat"
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full bg-white text-black shadow-lg flex items-center justify-center hover:bg-white/90 transition-colors"
+        aria-label="Open portfolio assistant"
+        className="fixed bottom-6 right-6 z-40 inline-flex h-12 items-center gap-2 rounded-full bg-[#e5222d] px-4 font-mono text-xs font-semibold uppercase tracking-wider text-white shadow-[0_8px_24px_rgba(229,34,45,0.35)] transition-colors hover:bg-[#c81d27] active:scale-[0.98]"
       >
-        <MessageCircle className="w-6 h-6" />
+        <MessageSquare className="h-4 w-4" strokeWidth={2} />
+        <span className="hidden sm:inline">Ask AI</span>
       </button>
 
       <Sheet open={open} onOpenChange={setOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-md bg-black text-white border-white/10 p-0 flex flex-col">
+        <SheetContent
+          side="right"
+          className="flex w-full flex-col border-white/10 bg-[#09090b] p-0 text-white sm:max-w-md"
+        >
           <SheetHeader className="border-b border-white/10 p-6">
-            <SheetTitle className="text-white font-display text-2xl">Ask about Tuan</SheetTitle>
-            <SheetDescription className="text-white/50">
-              An AI assistant grounded in this portfolio — SOC experience, projects, skills, contact.
+            <SheetTitle className="font-display text-2xl font-bold uppercase tracking-wide text-white">
+              Ask about Pham Minh Tuan
+            </SheetTitle>
+            <SheetDescription className="text-xs text-zinc-400">
+              AI assistant grounded in CV &amp; portfolio — Systems, Infrastructure, Networking,
+              SOC/IR, and R&amp;D.
             </SheetDescription>
           </SheetHeader>
 
-          <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-4">
+          <div ref={scrollRef} className="flex-1 space-y-3 overflow-y-auto p-6">
             {messages.length === 0 && (
               <div className="flex flex-col gap-2">
                 {SUGGESTED_PROMPTS.map((prompt) => (
                   <button
                     key={prompt}
+                    type="button"
                     onClick={() => send(prompt)}
-                    className="text-left px-4 py-3 border border-white/15 text-sm text-white/70 hover:border-[#eca8d6]/50 hover:text-white transition-colors"
+                    className="rounded-md border border-white/10 bg-[#111114] px-4 py-3 text-left text-sm text-zinc-300 transition-colors hover:border-[#e5222d]/60 hover:text-white"
                   >
                     {prompt}
                   </button>
@@ -112,10 +126,10 @@ export function ChatWidget() {
             {messages.map((m, i) => (
               <div
                 key={i}
-                className={`max-w-[85%] px-4 py-3 text-sm leading-relaxed ${
+                className={`max-w-[85%] rounded-md px-4 py-3 text-sm leading-relaxed ${
                   m.role === "user"
-                    ? "ml-auto bg-[#eca8d6] text-black"
-                    : "bg-white/5 text-white/90 border border-white/10"
+                    ? "ml-auto bg-[#e5222d] text-white"
+                    : "border border-white/10 bg-[#111114] text-zinc-200"
                 }`}
               >
                 {m.content || (isStreaming && i === messages.length - 1 ? "···" : "")}
@@ -128,7 +142,7 @@ export function ChatWidget() {
               e.preventDefault();
               send(input);
             }}
-            className="border-t border-white/10 p-4 flex items-center gap-2"
+            className="flex items-center gap-2 border-t border-white/10 bg-[#09090b] p-4"
           >
             <input
               value={input}
@@ -136,15 +150,15 @@ export function ChatWidget() {
               maxLength={MAX_INPUT_LENGTH}
               disabled={isStreaming}
               placeholder="Ask a question..."
-              className="flex-1 bg-transparent border border-white/15 px-4 py-2.5 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#eca8d6]/50 disabled:opacity-50"
+              className="flex-1 rounded-md border border-white/15 bg-[#111114] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-[#e5222d] focus:outline-none disabled:opacity-50"
             />
             <button
               type="submit"
               disabled={isStreaming || !input.trim()}
               aria-label="Send message"
-              className="shrink-0 w-10 h-10 flex items-center justify-center bg-white text-black disabled:opacity-30 hover:bg-white/90 transition-colors"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-[#e5222d] text-white transition-colors hover:bg-[#c81d27] disabled:opacity-30"
             >
-              <Send className="w-4 h-4" />
+              <Send className="h-4 w-4" strokeWidth={2} />
             </button>
           </form>
         </SheetContent>

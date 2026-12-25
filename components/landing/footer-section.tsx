@@ -6,9 +6,9 @@ import { gsap } from "@/lib/gsap";
 
 const footerLinks = {
   Explore: [
-    { name: "Skills", href: "#features" },
+    { name: "Capabilities", href: "#features" },
     { name: "Workflow", href: "#how-it-works" },
-    { name: "Lab Stack", href: "#infra" },
+    { name: "Stack", href: "#infra" },
     { name: "Tools", href: "#integrations" },
   ],
   Work: [
@@ -18,8 +18,8 @@ const footerLinks = {
     { name: "Certifications", href: "#pricing" },
   ],
   Availability: [
-    { name: "SOC Tier 1 / Blue Team", href: "#contact", badge: "Open" },
-    { name: "Fresher, ready now", href: "#contact" },
+    { name: "Systems / Infra / SOC / R&D", href: "#contact", badge: "Open" },
+    { name: "Full-time, ready now", href: "#contact" },
     { name: "Ho Chi Minh City", href: "#contact" },
   ],
   Contact: [
@@ -141,11 +141,11 @@ export function FooterSection() {
             <div className="col-span-2">
               <a href="#" className="inline-flex items-center gap-2 mb-6">
                 <span className="text-2xl font-display text-white">TUAN PHAM</span>
-                <span className="text-xs text-white/40 font-mono">SOC</span>
+                <span className="text-xs text-white/40 font-mono">SEC / INFRA</span>
               </a>
 
               <p className="text-white/50 leading-relaxed mb-8 max-w-xs text-sm">
-                Blue Team mindset, log-driven detection. SOC Tier 1 candidate open to fresher roles in security monitoring and incident response.
+                Multi-domain engineer across Systems &amp; Infrastructure, OSI Networking, SOC &amp; Incident Response, AI Automation, and Security R&amp;D.
               </p>
 
               {/* Social Links */}
@@ -198,7 +198,7 @@ export function FooterSection() {
           <div className="flex items-center gap-4 text-sm text-white/30">
             <span className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#eca8d6]" />
-              Open to SOC Tier 1 roles
+              Open to Systems, Security &amp; R&amp;D roles
             </span>
           </div>
         </div>

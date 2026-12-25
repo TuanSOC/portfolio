@@ -12,51 +12,40 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
-          padding: "80px",
-          backgroundColor: "#0a0a0a",
+          justifyContent: "space-between",
+          padding: "72px 80px",
+          backgroundColor: "#09090b",
           backgroundImage:
-            "radial-gradient(circle at 85% 20%, rgba(236,168,214,0.22) 0%, rgba(236,168,214,0.06) 30%, rgba(236,168,214,0) 55%), radial-gradient(circle at 10% 90%, rgba(167,139,250,0.14) 0%, rgba(167,139,250,0) 45%), linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px)",
-          backgroundSize: "100% 100%, 100% 100%, 100px 100px, 100px 100px",
+            "radial-gradient(circle at 60% 45%, rgba(229, 34, 45, 0.22) 0%, rgba(9, 9, 11, 0) 60%)",
           color: "#ffffff",
-          fontFamily: "monospace",
+          fontFamily: "sans-serif",
+          borderTop: "6px solid #e5222d",
         }}
       >
-        {/* pink terminal-cursor accent, echoing the favicon */}
-        <div
-          style={{
-            position: "absolute",
-            top: 88,
-            right: 96,
-            width: 26,
-            height: 40,
-            backgroundColor: "#eca8d6",
-            display: "flex",
-          }}
-        />
-        <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 32 }}>
-          <div style={{ width: 48, height: 2, background: "rgba(255,255,255,0.3)" }} />
-          <div style={{ fontSize: 22, color: "rgba(255,255,255,0.6)" }}>
-            SOC / Blue Team — Security Engineer Fresher
+        <div style={{ display: "flex", alignItems: "center", gap: 12, fontSize: 18, color: "#e5222d", fontWeight: 700, letterSpacing: "0.14em" }}>
+          SYSTEMS · INFRASTRUCTURE · NETWORKING · SOC/IR · R&amp;D
+        </div>
+        <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div style={{ fontSize: 82, fontWeight: 800, letterSpacing: "-0.02em", lineHeight: 0.95 }}>
+            PHAM MINH TUAN.
+          </div>
+          <div style={{ fontSize: 28, color: "#a1a1aa", lineHeight: 1.35, maxWidth: 920 }}>
+            Cybersecurity, Systems &amp; Infrastructure Engineer — Kafka, Proxmox, OSI Networking, SOC/IR, AI Automation &amp; Security R&amp;D.
           </div>
         </div>
-        <div style={{ display: "flex", fontSize: 76, fontWeight: 600, lineHeight: 1.1, letterSpacing: "-0.02em" }}>
-          Pham Minh Tuan
-        </div>
-        <div style={{ display: "flex", fontSize: 34, color: "rgba(255,255,255,0.55)", marginTop: 24 }}>
-          Blue Team mindset, log-driven detection.
-        </div>
-        <div style={{ display: "flex", gap: 16, marginTop: 56 }}>
-          {["SIEM", "IR", "WAF", "Firewall"].map((chip) => (
+        <div style={{ display: "flex", gap: 14 }}>
+          {["0.92 ROC-AUC ML", "4+ Telemetry Sources", "Cosigma + SWS", "6 Verified Certs"].map((chip) => (
             <div
               key={chip}
               style={{
                 display: "flex",
-                padding: "10px 20px",
-                border: "1px solid rgba(255,255,255,0.2)",
-                borderRadius: 999,
-                fontSize: 20,
-                color: "rgba(255,255,255,0.7)",
+                padding: "10px 18px",
+                border: "1px solid rgba(255,255,255,0.16)",
+                borderRadius: 6,
+                backgroundColor: "rgba(255,255,255,0.04)",
+                fontSize: 16,
+                color: "#f4f4f5",
+                fontWeight: 600,
               }}
             >
               {chip}

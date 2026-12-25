@@ -7,34 +7,30 @@ import { useSectionReveal } from "@/components/motion/use-section-reveal";
 const steps = [
   {
     number: "01",
-    title: "Collect",
-    subtitle: "the signal",
-    description: "Gather SIEM alerts, WAF events, firewall logs, host context, and dashboard signals from every source before triage begins.",
-    code: `$ tail -f /var/log/siem/alerts.json
-[wazuh] auth_failure user=admin src=10.0.4.8
-[waf] rule_hit=xss path=/login
-[pfsense] deny tcp 10.0.4.8:51234 -> :22`,
+    title: "Architect",
+    subtitle: "& stream telemetry",
+    description:
+      "Build resilient infrastructure and log pipelines — Kafka, RabbitMQ, Grafana Alloy + Loki, Wazuh, and pfSense — so every host, VM, and network segment produces structured signal.",
+    code: `kafka.stream({ topic: 'sec-events', partitions: 6 })
+alloy.forward(['proxmox', 'pfsense', 'docker']) -> loki`,
   },
   {
     number: "02",
-    title: "Triage",
-    subtitle: "the alert",
-    description: "Separate noisy events from suspicious behavior with repeatable checks, clear severity, and evidence-first review.",
-    code: `severity: medium
-source: pfSense / Wazuh
-check: user, src_ip, freq, time_window
-verdict: escalate for correlation`,
+    title: "Automate",
+    subtitle: "& detect",
+    description:
+      "Combine SIEM correlation, Zabbix/Grafana alerting, Python scripting, and AI-assisted analysis (Claude Code, Codex CLI, ML models) to cut noise and surface real anomalies fast.",
+    code: `model.score(features) // IsolationForest + Autoencoder
+roc_auc: 0.92 | verdict: escalate brute-force / sqli`,
   },
   {
     number: "03",
-    title: "Investigate",
-    subtitle: "& document",
-    description: "Correlate source, timeline, and rule triggered, then write a concise handoff the next analyst can act on.",
-    code: `report.write({
-  timeline, evidence, confidence,
-  action: 'recommended next step'
-})
-// ready for SOC handoff`,
+    title: "Respond",
+    subtitle: "& research",
+    description:
+      "Contain incidents with clear forensic evidence, harden exposed services via Teleport PAM, Traefik, and CIS Benchmarks, and turn lessons learned into reusable R&D tools.",
+    code: `incident.contain({ perimeter: 'pfsense', pam: 'teleport' })
+hardening.verify('CIS-Linux') // handoff + R&D feedback`,
   },
 ];
 
@@ -93,9 +89,9 @@ export function HowItWorksSection() {
             </div>
 
             <h2 data-reveal className="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.85]">
-              <span className="block">Collect.</span>
-              <span className="block text-white/30">Triage.</span>
-              <span className="block text-white/10">Investigate.</span>
+              <span className="block">Architect.</span>
+              <span className="block text-white/30">Automate.</span>
+              <span className="block text-white/10">Respond.</span>
             </h2>
           </div>
 

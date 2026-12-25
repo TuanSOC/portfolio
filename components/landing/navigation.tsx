@@ -5,11 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 
 const navLinks = [
-  { name: "About",      href: "#about"          },
-  { name: "Skills",     href: "#features"      },
-  { name: "Workflow",   href: "#how-it-works"  },
-  { name: "Lab Stack",  href: "#infra"          },
-  { name: "Playbooks",  href: "#security"      },
+  { name: "About",        href: "#about"        },
+  { name: "Capabilities", href: "#features"     },
+  { name: "Workflow",     href: "#how-it-works" },
+  { name: "Stack",        href: "#infra"        },
+  { name: "Experience",   href: "#developers"   },
 ];
 
 export function Navigation() {
@@ -47,7 +47,7 @@ export function Navigation() {
           {/* Logo */}
           <a href="#" className="flex items-center gap-2 group">
             <span className={`font-display tracking-tight transition-all duration-500 ${isScrolled ? "text-xl text-foreground" : "text-2xl text-white"}`}>TUAN PHAM</span>
-            <span className={`font-mono transition-all duration-500 ${isScrolled ? "text-[10px] mt-0.5 text-muted-foreground" : "text-xs mt-1 text-white/60"}`}>SOC</span>
+            <span className={`font-mono transition-all duration-500 ${isScrolled ? "text-[10px] mt-0.5 text-muted-foreground" : "text-xs mt-1 text-white/60"}`}>SEC / INFRA</span>
           </a>
 
           {/* Desktop Navigation */}

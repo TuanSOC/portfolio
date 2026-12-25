@@ -8,11 +8,18 @@ import { useSectionReveal } from "@/components/motion/use-section-reveal";
 const coursework = [
   "Network Security",
   "System Hardening",
-  "Operating System Security",
+  "OS Security",
   "Web Security",
   "Digital Forensics",
-  "Database Security",
   "Vulnerability Assessment",
+];
+
+const domains = [
+  "Systems & Infrastructure",
+  "Networking (OSI / Switch / Router)",
+  "SOC & Incident Response",
+  "AI Automation & Scripting",
+  "Security R&D",
 ];
 
 export function AboutSection() {
@@ -31,17 +38,29 @@ export function AboutSection() {
             </span>
 
             <h2 className="text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] mb-8">
-              <SplitReveal>Career</SplitReveal>
+              <SplitReveal>Multi-domain</SplitReveal>
               <br />
-              <SplitReveal className="text-muted-foreground" delay={0.1}>objective.</SplitReveal>
+              <SplitReveal className="text-muted-foreground" delay={0.1}>engineering.</SplitReveal>
             </h2>
 
-            <p data-reveal className="text-xl text-muted-foreground leading-relaxed max-w-xl">
-              SOC/Blue Team candidate with hands-on experience in SIEM monitoring, alert triage,
-              firewall/WAF configuration, and log-driven investigation. I am seeking a SOC Tier 1
-              role where I can reduce alert noise, document evidence clearly, and support incident
-              response workflows.
+            <p data-reveal className="text-xl text-muted-foreground leading-relaxed max-w-xl mb-8">
+              Cybersecurity and infrastructure engineer bridging production system administration
+              (Kafka, RabbitMQ, Docker, Proxmox, Teleport, Traefik), OSI networking &amp; firewall
+              defense, SOC/Incident Response, AI-assisted automation &amp; scripting, and hands-on
+              security R&amp;D — ready to contribute across security operations, infrastructure, or
+              research teams.
             </p>
+
+            <div data-reveal className="flex flex-wrap gap-2">
+              {domains.map((domain) => (
+                <span
+                  key={domain}
+                  className="px-3 py-1.5 border border-foreground/15 bg-foreground/[0.03] text-xs font-mono text-foreground/80"
+                >
+                  {domain}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Right: education card */}
@@ -54,7 +73,7 @@ export function AboutSection() {
                 <div>
                   <h3 className="text-xl font-display">FPT University</h3>
                   <p className="text-muted-foreground text-sm mt-1">
-                    Information Assurance · 2021–2025
+                    B.Sc. Information Assurance · 2021–2025
                   </p>
                 </div>
               </div>

@@ -13,19 +13,16 @@ import {
   CommandShortcut,
 } from "@/components/ui/command";
 import {
-  User,
-  Cpu,
-  Shield,
-  Code,
-  Briefcase,
-  BadgeCheck,
   Award,
-  Mail,
-  Github,
-  Linkedin,
+  Briefcase,
+  Cpu,
+  Download,
   FileText,
   FolderGit2,
-  MessageCircle,
+  Github,
+  Linkedin,
+  Mail,
+  MessageSquare,
 } from "lucide-react";
 
 export function CommandPalette() {
@@ -51,7 +48,7 @@ export function CommandPalette() {
   const go = useCallback(
     (href: string) => {
       setOpen(false);
-      if (href.startsWith("http") || href.startsWith("mailto:")) {
+      if (href.startsWith("http") || href.startsWith("mailto:") || href.endsWith(".pdf")) {
         window.open(href, href.startsWith("mailto:") ? "_self" : "_blank");
       } else if (href.startsWith("/#") && window.location.pathname === "/") {
         document.querySelector(href.slice(1))?.scrollIntoView({ behavior: "smooth" });
@@ -63,69 +60,62 @@ export function CommandPalette() {
   );
 
   return (
-    <CommandDialog open={open} onOpenChange={setOpen} title="Command Palette" description="Quick navigation across the portfolio">
+    <CommandDialog
+      open={open}
+      onOpenChange={setOpen}
+      title="Quick Navigation"
+      description="Jump to sections, projects, or contact actions"
+    >
       <CommandInput placeholder="Search sections, projects, or actions..." />
       <CommandList>
         <CommandEmpty>No results found.</CommandEmpty>
-        <CommandGroup heading="Navigation">
+        <CommandGroup heading="Sections">
+          <CommandItem onSelect={() => go("/#work")}>
+            <FolderGit2 /> Selected Work
+          </CommandItem>
+          <CommandItem onSelect={() => go("/#credentials")}>
+            <Award /> Credentials &amp; Recognition
+          </CommandItem>
           <CommandItem onSelect={() => go("/#about")}>
-            <User /> About
+            <Cpu /> Capabilities &amp; Process
           </CommandItem>
-          <CommandItem onSelect={() => go("/#features")}>
-            <Cpu /> Skills
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#how-it-works")}>
-            <Code /> Workflow
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#infra")}>
-            <Shield /> Lab Stack
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#integrations")}>
-            <Cpu /> Tools
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#developers")}>
-            <Briefcase /> Experience &amp; Projects
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#security")}>
-            <Shield /> Playbooks
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#proof")}>
-            <BadgeCheck /> Proof of Work
-          </CommandItem>
-          <CommandItem onSelect={() => go("/#pricing")}>
-            <Award /> Certifications
+          <CommandItem onSelect={() => go("/#journey")}>
+            <Briefcase /> Experience &amp; Journey
           </CommandItem>
           <CommandItem onSelect={() => go("/#contact")}>
             <Mail /> Contact
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Projects">
+        <CommandGroup heading="Case Studies & Reports">
+          <CommandItem onSelect={() => go("/projects/ai-threat-detection")}>
+            <FolderGit2 /> AI-based Unsupervised Threat Detection
+          </CommandItem>
           <CommandItem onSelect={() => go("/projects/barracuda")}>
             <FolderGit2 /> Barracuda WAF Security Lab
-          </CommandItem>
-          <CommandItem onSelect={() => go("/projects/ai-threat-detection")}>
-            <FolderGit2 /> AI Threat Detection
           </CommandItem>
           <CommandItem onSelect={() => go("/projects/oracle-db-security")}>
             <FolderGit2 /> Oracle SQL Database Security
           </CommandItem>
           <CommandItem onSelect={() => go("/incident-report")}>
-            <FileText /> Incident Triage Report
+            <FileText /> Incident Triage Report Sample
           </CommandItem>
         </CommandGroup>
         <CommandSeparator />
-        <CommandGroup heading="Contact">
+        <CommandGroup heading="Actions">
+          <CommandItem onSelect={() => go("/Pham-Minh-Tuan-CV.pdf")}>
+            <Download /> Download CV (PDF)
+          </CommandItem>
           <CommandItem
             onSelect={() => {
               setOpen(false);
               window.dispatchEvent(new Event("open-chat-widget"));
             }}
           >
-            <MessageCircle /> Ask AI
+            <MessageSquare /> Ask AI Assistant
           </CommandItem>
           <CommandItem onSelect={() => go("mailto:tinyly90891@gmail.com")}>
-            <Mail /> Email me
+            <Mail /> Email
             <CommandShortcut>tinyly90891@gmail.com</CommandShortcut>
           </CommandItem>
           <CommandItem onSelect={() => go("https://www.linkedin.com/in/tuan-pham-8abb3a335/")}>

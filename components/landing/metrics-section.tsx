@@ -6,25 +6,25 @@ import { useSectionReveal } from "@/components/motion/use-section-reveal";
 
 const metrics = [
   {
+    value: 92,
+    suffix: "%",
+    prefix: "",
+    label: "ROC-AUC ML detection",
+    sublabel: "Unsupervised capstone — Isolation Forest & Autoencoder",
+  },
+  {
     value: 6,
     suffix: "",
     prefix: "",
-    label: "Certifications earned",
-    sublabel: "Cisco, ISC2, Coursera credentials",
-  },
-  {
-    value: 3,
-    suffix: "",
-    prefix: "",
-    label: "Major security projects",
-    sublabel: "WAF, ML detection, DB hardening",
+    label: "Verified credentials",
+    sublabel: "Cisco CCNA, CyberOps, Ethical Hacker, ISC2 SSCP",
   },
   {
     value: 2,
     suffix: "",
     prefix: "",
-    label: "Internships completed",
-    sublabel: "SOC research + system administration",
+    label: "Production & SOC roles",
+    sublabel: "Cosigma System Admin + SWS SOC & Research",
   },
 ];
 
@@ -309,11 +309,12 @@ export function MetricsSection() {
 
         {/* Bottom ticker */}
         <div data-reveal className="mt-16 pt-8 border-t border-foreground/10 flex flex-wrap items-center gap-x-12 gap-y-4 text-sm font-mono text-muted-foreground">
-          <span>Wazuh</span>
-          <span>pfSense</span>
-          <span>Barracuda WAF</span>
-          <span>ELK Stack</span>
-          <span className="text-foreground">+12 more tools</span>
+          <span>Kafka &amp; RabbitMQ</span>
+          <span>Proxmox &amp; Docker</span>
+          <span>Teleport &amp; Traefik</span>
+          <span>Wazuh &amp; ELK</span>
+          <span>pfSense &amp; Barracuda</span>
+          <span className="text-foreground">+15 more tools</span>
         </div>
       </div>
     </section>

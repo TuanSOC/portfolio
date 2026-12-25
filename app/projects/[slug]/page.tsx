@@ -1,9 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { Navigation } from "@/components/landing/navigation";
-import { FooterSection } from "@/components/landing/footer-section";
-import { DepthImage } from "@/components/motion/depth-image";
+import { ArrowLeft, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Navbar } from "@/components/portfolio/navbar";
+import { ContactFooter } from "@/components/portfolio/contact-footer";
 import { projects, getProject } from "@/lib/projects-data";
 import type { Metadata } from "next";
 
@@ -35,181 +34,197 @@ export default async function ProjectPage({
   if (!project) notFound();
 
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
-      <Navigation />
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+      <Navbar />
 
-      <section className="relative pt-40 pb-24 lg:pt-48 lg:pb-32 bg-foreground text-background overflow-hidden">
-        {/* Project artwork — interactive depth-parallax, fades under the text */}
-        <div className="absolute inset-y-0 right-0 w-full lg:w-[65%] pointer-events-none">
-          <DepthImage
-            src={project.photo}
-            depthSrc={project.depthMap}
-            alt={project.imageAlt}
-            className="w-full h-full opacity-80 pointer-events-auto"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-foreground via-foreground/70 to-transparent pointer-events-none" />
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground via-transparent to-transparent pointer-events-none" />
-        </div>
+      <main>
+        <section className="border-b border-white/10 bg-[#09090b] py-14 lg:py-20">
+          <div className="mx-auto max-w-5xl px-6">
+            <Link
+              href="/#work"
+              className="inline-flex items-center gap-1.5 font-mono text-xs uppercase tracking-wider text-zinc-400 transition-colors hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Back to selected work
+            </Link>
 
-        <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12">
-          <Link
-            href="/#developers"
-            className="inline-flex items-center gap-2 text-sm font-mono text-background/50 hover:text-background transition-colors mb-10"
-          >
-            <ArrowLeft className="w-4 h-4" />
-            Back to home
-          </Link>
+            <p className="mt-6 font-mono text-xs uppercase tracking-wider text-[#e5222d]">
+              {project.meta}
+            </p>
+            <h1 className="mt-2 font-display text-5xl font-extrabold uppercase leading-[0.9] tracking-tight text-white sm:text-6xl">
+              {project.title}
+            </h1>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-zinc-400">
+              {project.summary}
+            </p>
 
-          <span className="inline-flex items-center gap-3 text-sm font-mono text-background/40 mb-6">
-            <span className="w-12 h-px bg-background/20" />
-            {project.meta}
-          </span>
-
-          <h1 className="text-5xl md:text-6xl lg:text-7xl font-display tracking-tight leading-[0.95] mb-8 max-w-3xl">
-            {project.title}
-          </h1>
-
-          <p className="text-xl text-background/60 leading-relaxed max-w-2xl mb-8">
-            {project.summary}
-          </p>
-
-          <div className="flex flex-wrap gap-2">
-            <span className="px-3 py-1 border border-background/20 text-xs font-mono uppercase tracking-widest text-background/70">
-              Severity: {project.severity}
-            </span>
-            {project.tags.map((tag) => (
-              <span
-                key={tag}
-                className="px-3 py-1 border border-background/10 text-xs font-mono text-background/50"
-              >
-                {tag}
+            <div className="mt-6 flex flex-wrap gap-2">
+              <span className="rounded-sm border border-[#e5222d]/40 bg-[#e5222d]/15 px-2.5 py-1 font-mono text-xs font-medium text-[#e5222d]">
+                Severity: {project.severity}
               </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="relative py-24 lg:py-32">
-        <div className="max-w-[1400px] mx-auto px-6 lg:px-12">
-          {/* Signal / Environment / Outcome */}
-          <div className="grid md:grid-cols-3 gap-6 mb-20">
-            {[
-              { label: "Signal", value: project.signal },
-              { label: "Environment", value: project.environment },
-              { label: "Outcome", value: project.outcome },
-            ].map((item) => (
-              <div key={item.label} className="p-8 border border-foreground/10 bg-foreground/[0.02]">
-                <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">
-                  {item.label}
+              {project.tags.map((tag) => (
+                <span
+                  key={tag}
+                  className="rounded-sm border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-zinc-300"
+                >
+                  {tag}
                 </span>
-                <p className="text-lg">{item.value}</p>
-              </div>
-            ))}
-          </div>
-
-          {/* Detection logic */}
-          <div className="mb-20">
-            <h2 className="text-3xl lg:text-4xl font-display tracking-tight mb-8">Detection logic</h2>
-            <div className="grid md:grid-cols-3 gap-4">
-              {[
-                { step: "01", title: "Observe", body: project.detectionLogic.observe },
-                { step: "02", title: "Investigate", body: project.detectionLogic.investigate },
-                { step: "03", title: "Respond", body: project.detectionLogic.respond },
-              ].map((item) => (
-                <div key={item.step} className="p-8 border border-foreground/10">
-                  <span className="text-sm font-mono text-muted-foreground">{item.step}</span>
-                  <h3 className="text-xl font-display mt-3 mb-3">{item.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{item.body}</p>
-                </div>
               ))}
             </div>
           </div>
+        </section>
 
-          {/* Case study */}
-          <div className="mb-20">
-            <h2 className="text-3xl lg:text-4xl font-display tracking-tight mb-8">Case study</h2>
-            <div className="grid lg:grid-cols-2 gap-12">
-              <div className="space-y-8">
-                <div>
-                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">Problem</span>
-                  <p className="text-lg leading-relaxed">{project.caseStudy.problem}</p>
+        <section className="py-16 lg:py-20">
+          <div className="mx-auto max-w-5xl space-y-12 px-6">
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+              {[
+                { label: "Signal", value: project.signal },
+                { label: "Environment", value: project.environment },
+                { label: "Outcome", value: project.outcome },
+              ].map((item) => (
+                <div key={item.label} className="rounded-md border border-white/10 bg-[#111114] p-6">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#e5222d]">
+                    {item.label}
+                  </span>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-zinc-200">
+                    {item.value}
+                  </p>
                 </div>
-                <div>
-                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">Lab environment</span>
-                  <ul className="flex flex-wrap gap-2">
-                    {project.caseStudy.environment.map((e) => (
-                      <li key={e} className="px-3 py-1 border border-foreground/10 text-sm text-muted-foreground">
-                        {e}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-              <div className="space-y-8">
-                <div>
-                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">Actions</span>
-                  <ul className="space-y-3">
-                    {project.caseStudy.actions.map((a) => (
-                      <li key={a} className="flex gap-3 text-muted-foreground leading-relaxed">
-                        <span className="text-foreground/30 shrink-0">—</span>
-                        {a}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">Result</span>
-                  <p className="leading-relaxed">{project.caseStudy.result}</p>
-                </div>
-                <div>
-                  <span className="text-xs font-mono text-muted-foreground uppercase tracking-widest block mb-3">Learned</span>
-                  <p className="leading-relaxed">{project.caseStudy.learned}</p>
-                </div>
-              </div>
+              ))}
             </div>
-          </div>
 
-          {/* Impact + details */}
-          <div className="grid lg:grid-cols-3 gap-12 mb-20">
             <div>
-              <h2 className="text-2xl font-display tracking-tight mb-6">Impact</h2>
-              <ul className="space-y-3">
-                {project.impact.map((i) => (
-                  <li key={i} className="flex gap-3 text-muted-foreground">
-                    <span className="text-[#eca8d6] shrink-0">✓</span>
-                    {i}
-                  </li>
+              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white">
+                Engineering &amp; Detection Flow
+              </h2>
+              <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
+                {[
+                  { step: "01", title: "Observe", body: project.detectionLogic.observe },
+                  { step: "02", title: "Investigate", body: project.detectionLogic.investigate },
+                  { step: "03", title: "Respond", body: project.detectionLogic.respond },
+                ].map((item) => (
+                  <div key={item.step} className="rounded-md border border-white/10 bg-[#111114] p-6">
+                    <span className="font-mono text-xs text-[#e5222d]">{item.step}</span>
+                    <h3 className="mt-2 font-display text-xl font-bold uppercase text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-400">{item.body}</p>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </div>
-            <div className="lg:col-span-2">
-              <h2 className="text-2xl font-display tracking-tight mb-6">What I did</h2>
-              <ul className="space-y-3">
-                {project.details.map((d) => (
-                  <li key={d} className="flex gap-3 text-muted-foreground leading-relaxed">
-                    <span className="text-foreground/30 shrink-0">—</span>
-                    {d}
-                  </li>
-                ))}
-              </ul>
+
+            <div className="rounded-md border border-white/10 bg-[#111114] p-6 sm:p-8">
+              <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-white">
+                Case Study
+              </h2>
+              <div className="mt-6 grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-wider text-[#e5222d]">
+                      Problem
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                      {project.caseStudy.problem}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-wider text-[#e5222d]">
+                      Environment
+                    </h3>
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {project.caseStudy.environment.map((e) => (
+                        <span
+                          key={e}
+                          className="rounded-sm border border-white/10 bg-white/[0.04] px-2.5 py-1 font-mono text-xs text-zinc-300"
+                        >
+                          {e}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-6">
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-wider text-[#e5222d]">
+                      Actions
+                    </h3>
+                    <ul className="mt-2 space-y-2.5">
+                      {project.caseStudy.actions.map((a) => (
+                        <li key={a} className="flex gap-2.5 text-sm leading-relaxed text-zinc-300">
+                          <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#e5222d]" />
+                          <span>{a}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-wider text-[#e5222d]">
+                      Result
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                      {project.caseStudy.result}
+                    </p>
+                  </div>
+                  <div>
+                    <h3 className="font-mono text-xs uppercase tracking-wider text-[#e5222d]">
+                      Key Takeaway
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-zinc-300">
+                      {project.caseStudy.learned}
+                    </p>
+                  </div>
+                </div>
+              </div>
             </div>
+
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="rounded-md border border-white/10 bg-[#111114] p-6 lg:col-span-4">
+                <h2 className="font-display text-2xl font-bold uppercase text-white">Impact</h2>
+                <ul className="mt-4 space-y-3">
+                  {project.impact.map((i) => (
+                    <li key={i} className="flex items-start gap-2.5 text-sm text-zinc-300">
+                      <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#e5222d]" />
+                      <span>{i}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="rounded-md border border-white/10 bg-[#111114] p-6 lg:col-span-8">
+                <h2 className="font-display text-2xl font-bold uppercase text-white">
+                  Implementation Details
+                </h2>
+                <ul className="mt-4 space-y-3">
+                  {project.details.map((d) => (
+                    <li key={d} className="flex gap-2.5 text-sm leading-relaxed text-zinc-300">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-zinc-500" />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            {project.source && (
+              <div>
+                <a
+                  href={project.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#e5222d] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#c81d27]"
+                >
+                  View source on GitHub
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+              </div>
+            )}
           </div>
+        </section>
+      </main>
 
-          {project.source && (
-            <a
-              href={project.source}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 border border-foreground/20 hover:border-foreground transition-colors text-sm font-medium"
-            >
-              View source on GitHub
-              <ArrowUpRight className="w-4 h-4" />
-            </a>
-          )}
-        </div>
-      </section>
-
-      <FooterSection />
-    </main>
+      <ContactFooter />
+    </div>
   );
 }

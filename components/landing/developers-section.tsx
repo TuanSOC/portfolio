@@ -8,22 +8,26 @@ import { useSectionReveal } from "@/components/motion/use-section-reveal";
 
 const features = [
   {
-    title: "SWS — SOC & Security Research",
-    description: "Triaged SIEM alerts and configured Barracuda/pfSense labs (Sep–Dec 2024).",
-  },
-  {
     title: "Cosigma — System Administrator",
-    description: "Reverse proxy, Docker, Proxmox, Grafana/Loki monitoring (Feb 2026–Present).",
+    description:
+      "Feb 2026 – Jul 2026 · Built Kafka & RabbitMQ log pipelines, Grafana Alloy/Loki/Zabbix observability, Teleport PAM, Traefik + Pangolin zero-exposure tunnels, Docker & Proxmox VMs.",
   },
   {
-    title: "Barracuda WAF Security Lab",
-    description: "DVWA behind WAF, simulated attacks, and Python SMTP alerting.",
-    href: "/projects/barracuda",
+    title: "South Wave Solution — SOC & Research",
+    description:
+      "Sep 2024 – Dec 2024 · Monitored ELK/Kibana & Graylog SIEM alerts, hardened Linux servers against CIS Benchmarks, and maintained pfSense & Barracuda firewall rules.",
   },
   {
-    title: "AI Threat Detection (Capstone)",
-    description: "Unsupervised ML detecting brute-force & SQLi with Wazuh + pfSense telemetry.",
+    title: "AI Unsupervised Threat Detection (R&D)",
+    description:
+      "Jul 2025 – Sep 2025 · Capstone reaching ROC-AUC 0.92 with Isolation Forest & Autoencoder across 4+ Wazuh/pfSense sources and a real-time Flask dashboard.",
     href: "/projects/ai-threat-detection",
+  },
+  {
+    title: "Barracuda WAF & Network Lab",
+    description:
+      "DVWA behind Barracuda WAF, simulated DDoS/XSS/upload-bypass attacks, and Python SMTP/API alerting automation.",
+    href: "/projects/barracuda",
   },
 ];
 
@@ -80,16 +84,16 @@ export function DevelopersSection() {
             Experience &amp; Projects
           </span>
           <h2 className="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9]">
-            Hands-on in the SOC.
+            Systems, security,
             <br />
-            <span className="text-muted-foreground">And in the lab.</span>
+            <span className="text-muted-foreground">and R&amp;D.</span>
           </h2>
         </div>
 
         {/* Description + Features — left half only */}
-        <div data-reveal className="max-w-full lg:max-w-[50%]">
-          <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-md">
-            I can support Tier 1 monitoring, first-pass alert validation, firewall/WAF evidence review, clear incident notes, and small Python scripts that make repetitive checks easier to repeat.
+        <div data-reveal className="max-w-full lg:max-w-[54%]">
+          <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-lg">
+            From operating production Linux/Proxmox infrastructure and Kafka log pipelines to triaging SIEM alerts, defending OSI/perimeter layers, and prototyping AI-powered security tools.
           </p>
           <div className="grid grid-cols-2 gap-6">
             {features.map((feature, index) => {

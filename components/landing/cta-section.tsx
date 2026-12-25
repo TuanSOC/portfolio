@@ -39,14 +39,15 @@ export function CtaSection() {
               {/* Left content */}
               <div className="flex-1">
                 <h2 className="text-6xl md:text-7xl lg:text-[72px] font-display tracking-tight mb-8 leading-[0.95]">
-                  Ready to join
+                  Ready to build
                   <br />
-                  your SOC team?
+                  and defend together?
                 </h2>
 
                 <p className="text-xl text-muted-foreground mb-12 leading-relaxed max-w-xl">
-                  Open to SOC Tier 1 / Blue Team fresher roles. Reach out for triage,
-                  log review, WAF/firewall support, or monitoring workflows.
+                  Open to System &amp; Infrastructure, SOC / Incident Response, Network Security,
+                  AI Automation, and Security R&amp;D roles. Let&apos;s talk about how I can
+                  contribute across your stack.
                 </p>
 
                 <div className="flex flex-col sm:flex-row items-start gap-4">

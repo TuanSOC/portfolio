@@ -5,10 +5,10 @@ import { SplitReveal } from "@/components/motion/split-reveal";
 import { useSectionReveal } from "@/components/motion/use-section-reveal";
 
 const regions = [
-  { name: "SIEM & Detection", nodes: 6, status: "hands-on" },
-  { name: "Network & WAF Lab", nodes: 6, status: "hands-on" },
-  { name: "Infrastructure Monitoring", nodes: 7, status: "hands-on" },
-  { name: "Automation & Response", nodes: 5, status: "hands-on" },
+  { name: "System & Infrastructure", nodes: 8, status: "production" },
+  { name: "Networking & OSI Defense", nodes: 6, status: "hands-on" },
+  { name: "SOC & Incident Response", nodes: 6, status: "hands-on" },
+  { name: "AI Automation & R&D", nodes: 5, status: "active" },
 ];
 
 export function InfrastructureSection() {
@@ -32,7 +32,7 @@ export function InfrastructureSection() {
         <div className="mb-20">
           <span data-reveal className="inline-flex items-center gap-4 text-sm font-mono text-muted-foreground mb-8">
             <span className="w-12 h-px bg-foreground/20" />
-            Lab Stack
+            Engineering Stack
           </span>
 
           <div className="grid lg:grid-cols-[auto_1fr] gap-8 lg:gap-16 items-stretch">
@@ -48,14 +48,14 @@ export function InfrastructureSection() {
             {/* Title + description stacked */}
             <div className="flex flex-col justify-center">
               <h2 className="text-6xl md:text-7xl lg:text-[128px] font-display tracking-tight leading-[0.9]">
-                <SplitReveal>Lab-tested,</SplitReveal>
+                <SplitReveal>Production</SplitReveal>
                 <br />
-                <SplitReveal className="text-muted-foreground" delay={0.1}>not just theory.</SplitReveal>
+                <SplitReveal className="text-muted-foreground" delay={0.1}>&amp; lab proven.</SplitReveal>
               </h2>
 
               <p data-reveal className="mt-8 text-xl text-muted-foreground leading-relaxed max-w-lg">
-                Every skill here was tested in a hands-on lab across 4 domains.
-                SIEM detection, WAF tuning, infrastructure monitoring, and automation.
+                Validated across real production infrastructure and security labs — spanning
+                streaming pipelines, OSI networking, SIEM/IR, and AI-driven R&amp;D.
               </p>
             </div>
           </div>
@@ -125,10 +125,10 @@ export function InfrastructureSection() {
             <div className="relative z-10">
               <div className="flex items-baseline gap-2 mb-4">
                 <span className="text-8xl lg:text-[10rem] font-display leading-none">4</span>
-                <span className="text-2xl text-muted-foreground">lab domains</span>
+                <span className="text-2xl text-muted-foreground">core domains</span>
               </div>
               <p className="text-muted-foreground max-w-md">
-                From SIEM alerts to WAF tuning to Proxmox homelab ops — each domain built for repeatable, evidence-first practice.
+                From Kafka &amp; Proxmox production ops to OSI routing, SIEM incident response, and AI-assisted R&amp;D — built for end-to-end ownership.
               </p>
             </div>
           </div>
@@ -136,13 +136,13 @@ export function InfrastructureSection() {
           {/* Stacked stat cards */}
           <div className="flex flex-col gap-6">
             <div data-reveal className="p-8 border border-foreground/10 bg-foreground/[0.02]">
-              <span className="text-5xl lg:text-6xl font-display">24</span>
-              <span className="block text-sm text-muted-foreground mt-2">Tools & platforms hands-on</span>
+              <span className="text-5xl lg:text-6xl font-display">25+</span>
+              <span className="block text-sm text-muted-foreground mt-2">Tools &amp; platforms in prod &amp; lab</span>
             </div>
 
             <div data-reveal className="p-8 border border-foreground/10 bg-foreground/[0.02]">
               <span className="text-5xl lg:text-6xl font-display">2</span>
-              <span className="block text-sm text-muted-foreground mt-2">Internships completed</span>
+              <span className="block text-sm text-muted-foreground mt-2">Industry roles — SysAdmin &amp; SOC</span>
             </div>
           </div>
         </div>

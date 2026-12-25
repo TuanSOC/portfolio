@@ -1,35 +1,25 @@
-import { Navigation } from "@/components/landing/navigation";
-import { HeroSection } from "@/components/landing/hero-section";
-import { AboutSection } from "@/components/landing/about-section";
-import { FeaturesSection } from "@/components/landing/features-section";
-import { HowItWorksSection } from "@/components/landing/how-it-works-section";
-import { InfrastructureSection } from "@/components/landing/infrastructure-section";
-import { MetricsSection } from "@/components/landing/metrics-section";
-import { IntegrationsSection } from "@/components/landing/integrations-section";
-import { SecuritySection } from "@/components/landing/security-section";
-import { DevelopersSection } from "@/components/landing/developers-section";
-import { TestimonialsSection } from "@/components/landing/testimonials-section";
-import { PricingSection } from "@/components/landing/pricing-section";
-import { CtaSection } from "@/components/landing/cta-section";
-import { FooterSection } from "@/components/landing/footer-section";
+import { Navbar } from "@/components/portfolio/navbar";
+import { Hero } from "@/components/portfolio/hero";
+import { WorkGrid } from "@/components/portfolio/work-grid";
+import { RecognitionSection } from "@/components/portfolio/recognition-section";
+import { NoiseToSignalSlider } from "@/components/portfolio/noise-to-signal-slider";
+import { CapabilitiesProcess } from "@/components/portfolio/capabilities-process";
+import { JourneySection } from "@/components/portfolio/journey-section";
+import { ContactFooter } from "@/components/portfolio/contact-footer";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden">
-      <Navigation />
-      <HeroSection />
-      <AboutSection />
-      <FeaturesSection />
-      <HowItWorksSection />
-      <InfrastructureSection />
-      <MetricsSection />
-      <IntegrationsSection />
-      <SecuritySection />
-      <DevelopersSection />
-      <TestimonialsSection />
-      <PricingSection />
-      <CtaSection />
-      <FooterSection />
-    </main>
+    <div className="min-h-screen bg-background text-foreground">
+      <Navbar />
+      <main>
+        <Hero />
+        <WorkGrid />
+        <RecognitionSection />
+        <NoiseToSignalSlider />
+        <CapabilitiesProcess />
+        <JourneySection />
+      </main>
+      <ContactFooter />
+    </div>
   );
 }

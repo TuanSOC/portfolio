@@ -11,7 +11,7 @@ const plans = [
     description: "Cisco Networking Academy",
     price: { monthly: 3, annual: 3 },
     features: [
-      "CCNA: Switching, Routing, Wireless Essentials — 2023",
+      "CCNA: Introduction to Networks — 2023",
       "CyberOps Associate — 2023",
       "Ethical Hacker — 2025",
       "Issued via Cisco Networking Academy",

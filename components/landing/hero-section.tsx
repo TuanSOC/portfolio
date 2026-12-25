@@ -6,7 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { HeroWebglLayer } from "@/components/motion/hero-webgl-layer";
 import { gsap } from "@/lib/gsap";
 
-const words = ["detection", "triage", "investigation", "response"];
+const words = ["infrastructure", "detection", "automation", "response"];
 
 function MagneticButton({
   href,
@@ -245,7 +245,7 @@ export function HeroSection() {
         <div ref={eyebrowRef} className="mb-8">
           <span className="inline-flex items-center gap-3 text-sm font-mono text-white/60">
             <span className="w-8 h-px bg-white/30" />
-            Security Engineer Fresher — SOC / Blue Team
+            Cybersecurity · Systems &amp; Infrastructure · R&amp;D
           </span>
         </div>
 
@@ -255,9 +255,9 @@ export function HeroSection() {
             ref={headlineRef}
             className="text-left text-[clamp(2rem,6vw,7rem)] font-display leading-[0.92] tracking-tight text-white"
           >
-            <span className="block whitespace-normal sm:whitespace-nowrap">Blue Team mindset,</span>
+            <span className="block whitespace-normal sm:whitespace-nowrap">Systems &amp; security,</span>
             <span className="block whitespace-normal sm:whitespace-nowrap">
-              log-driven{" "}
+              engineered for{" "}
               <span className="relative inline-block">
                 <BlurWord word={words[wordIndex]} trigger={wordIndex} />
               </span>
@@ -267,8 +267,8 @@ export function HeroSection() {
 
         {/* CTA buttons */}
         <div ref={ctaRef} className="flex flex-wrap items-center gap-4">
-          <MagneticButton href="/projects/barracuda" variant="primary">
-            View projects
+          <MagneticButton href="/projects/ai-threat-detection" variant="primary">
+            View R&amp;D &amp; projects
           </MagneticButton>
           <MagneticButton href="#contact" variant="outline">
             Get in touch
@@ -281,9 +281,9 @@ export function HeroSection() {
       <div ref={statsRef} className="absolute bottom-12 left-0 right-0 px-6 lg:px-12">
         <div className="max-w-[1400px] mx-auto flex items-start gap-10 lg:gap-20">
           {[
-            { value: "SOC", label: "readiness mode" },
-            { value: "Log", label: "driven signal" },
-            { value: "100%", label: "triage accuracy focus" },
+            { value: "5+", label: "domains — Infra, Net, SOC, AI, R&D" },
+            { value: "0.92", label: "ROC-AUC ML threat detection" },
+            { value: "2", label: "production & SOC industry roles" },
           ].map((stat) => (
             <div key={stat.label} className="flex flex-col gap-2">
               <span className="text-3xl lg:text-4xl font-display text-white">{stat.value}</span>
