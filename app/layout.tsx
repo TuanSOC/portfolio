@@ -26,6 +26,17 @@ export const metadata: Metadata = {
   title: "Pham Minh Tuan — Cybersecurity, Systems & Infrastructure Engineer",
   description:
     "Cybersecurity, Systems & Infrastructure Engineer with hands-on experience in production Linux/Proxmox/Kafka infrastructure, OSI networking, SOC & Incident Response, AI automation & scripting, and security R&D.",
+  openGraph: {
+    title: "Pham Minh Tuan — Cybersecurity, Systems & Infrastructure Engineer",
+    description:
+      "Production Linux/Proxmox/Kafka infrastructure, OSI networking, SOC & Incident Response, AI automation & scripting, and security R&D.",
+    images: [{ url: "/images/work-ai-detection.jpg", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pham Minh Tuan — Cybersecurity, Systems & Infrastructure Engineer",
+    images: ["/images/work-ai-detection.jpg"],
+  },
 };
 
 const personJsonLd = {
