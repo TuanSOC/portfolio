@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@import "@fontsource/geist/400.css";
+@import "@fontsource/geist/500.css";
+@import "@fontsource/geist/600.css";
+@import "@fontsource/geist/700.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/600.css";
+
+@theme {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-canvas: #f5f6f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #eceff4;
+  --color-ink: #101216;
+  --color-ink-secondary: #4b5262;
+  --color-ink-muted: #6c7383;
+  --color-hairline: #dfe3eb;
+  --color-signal: #0f62fe;
+  --color-signal-hover: #0043ce;
+  --color-terminal: #0f1218;
+}
+
+:root {
+  color-scheme: light;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* Subtle Swiss architectural dot blueprint background */
+.blueprint-grid {
+  background-image: radial-gradient(rgba(16, 18, 22, 0.11) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Deep Blueprint Cobalt stage (Stage 1: Streaming Telemetry) */
+.stage-cobalt {
+  background-color: #0b2242;
+  background-image:
+    radial-gradient(ellipse at 50% 44%, rgba(15, 98, 254, 0.34) 0%, transparent 62%),
+    radial-gradient(rgba(120, 169, 255, 0.14) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+/* Dark Matte Obsidian stage (Stages 2 & 3: Threat Detection & Shield) */
+.stage-obsidian {
+  background-color: #0c0e13;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(30, 41, 59, 0.45) 0%, transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px;
+}
+
+/* Signal Cobalt lower banner (Stage 3: Zero-Exposure Shield) */
+.stage-signal-banner {
+  background-color: #0f62fe;
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 169, 255, 0.38) 0%, transparent 68%),
+    radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+/* GPU-compositor radial grounding shadow beneath 3D core */
+.core-soft-shadow {
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    rgba(0, 0, 0, 0.42) 0%,
+    rgba(0, 0, 0, 0.16) 48%,
+    rgba(0, 0, 0, 0) 74%
+  );
+}
+
+/* Clean minimal scrollbar */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 18, 22, 0.22) transparent;
+}
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 18, 22, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0f62fe;
+}
