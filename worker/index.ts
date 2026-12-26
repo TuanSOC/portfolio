@@ -115,7 +115,7 @@ async function getReply(env: Env, messages: ChatMessage[]): Promise<string> {
               body: JSON.stringify({
                 model: attempt.model,
                 stream: false,
-                max_tokens: 512,
+                max_tokens: 1024,
                 messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
               }),
               signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
@@ -148,7 +148,7 @@ async function getReply(env: Env, messages: ChatMessage[]): Promise<string> {
             : json.candidates?.[0]?.content?.parts?.[0]?.text;
         const text = rawText?.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (text) return text;
-        break;
+        continue;
       }
       if (!RETRYABLE_STATUS.has(res.status)) break;
     } catch {
