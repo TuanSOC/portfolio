@@ -22,7 +22,8 @@ interface Attempt {
 const MAX_HISTORY = 6;
 const MAX_MESSAGE_LENGTH = 500;
 const REQUEST_TIMEOUT_MS = 10_000;
-const RETRYABLE_STATUS = new Set([401, 403, 429, 500, 502, 503, 504]);
+const RETRYABLE_STATUS = new Set([401, 403, 404, 429, 500, 502, 503, 504]);
+const DEFAULT_GROQ_MODELS = ['openai/gpt-oss-20b', 'openai/gpt-oss-120b', 'qwen/qwen3.8-27b'];
 
 const FALLBACK_TEXT =
   'The AI assistant is temporarily unavailable. Please reach out directly at tinyly90891@gmail.com.';
@@ -56,20 +57,28 @@ function splitCsv(value: string | undefined): string[] {
 }
 
 function buildAttempts(env: Env): Attempt[] {
-  const groqModel = env.GROQ_MODEL || 'llama-3.3-70b-versatile';
-  const geminiModel = env.GEMINI_MODEL || 'gemini-2.5-flash';
+  const groqModels = env.GROQ_MODEL?.trim()
+    ? [env.GROQ_MODEL.trim(), ...DEFAULT_GROQ_MODELS]
+    : DEFAULT_GROQ_MODELS;
+  const geminiModel = env.GEMINI_MODEL?.trim() || 'gemini-2.5-flash';
 
-  const groqKeys = [env.GROQ_API_KEY, ...splitCsv(env.GROQ_API_KEY_BACKUP)].filter(
+  const groqKeys = [env.GROQ_API_KEY?.trim(), ...splitCsv(env.GROQ_API_KEY_BACKUP)].filter(
     (k): k is string => Boolean(k)
   );
-  const geminiKeys = [env.GEMINI_API_KEY, ...splitCsv(env.GEMINI_API_KEY_BACKUP)].filter(
+  const geminiKeys = [env.GEMINI_API_KEY?.trim(), ...splitCsv(env.GEMINI_API_KEY_BACKUP)].filter(
     (k): k is string => Boolean(k)
   );
 
-  return [
-    ...groqKeys.map((key) => ({ provider: 'groq' as const, key, model: groqModel })),
-    ...geminiKeys.map((key) => ({ provider: 'gemini' as const, key, model: geminiModel })),
-  ];
+  const attempts: Attempt[] = [];
+  for (const key of groqKeys) {
+    for (const model of groqModels) {
+      attempts.push({ provider: 'groq', key, model });
+    }
+  }
+  for (const key of geminiKeys) {
+    attempts.push({ provider: 'gemini', key, model: geminiModel });
+  }
+  return attempts;
 }
 
 function sanitizeMessages(value: unknown): ChatMessage[] | null {
@@ -133,10 +142,11 @@ async function getReply(env: Env, messages: ChatMessage[]): Promise<string> {
           choices?: { message?: { content?: string } }[];
           candidates?: { content?: { parts?: { text?: string }[] } }[];
         };
-        const text =
+        const rawText =
           attempt.provider === 'groq'
             ? json.choices?.[0]?.message?.content
             : json.candidates?.[0]?.content?.parts?.[0]?.text;
+        const text = rawText?.replace(/<think>[\s\S]*?<\/think>/g, '').trim();
         if (text) return text;
         break;
       }
