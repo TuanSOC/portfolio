@@ -96,8 +96,10 @@ export function ChatWidget() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.97 }}
             transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            data-lenis-prevent
+            onWheel={(e) => e.stopPropagation()}
             aria-label="Portfolio AI Assistant"
-            className="fixed right-4 bottom-20 md:right-7 md:bottom-22 z-50 flex w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-xl border border-[#dfe3eb] bg-white shadow-2xl"
+            className="fixed right-4 bottom-20 md:right-7 md:bottom-22 z-50 flex w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-xl border border-[#dfe3eb] bg-white shadow-2xl overscroll-contain"
           >
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#dfe3eb] bg-[#101216] px-4 py-3.5 text-white">
@@ -125,7 +127,8 @@ export function ChatWidget() {
             {/* Messages */}
             <div
               ref={listRef}
-              className="max-h-[320px] min-h-[210px] space-y-3 overflow-y-auto bg-[#f5f6f8] p-4"
+              data-lenis-prevent
+              className="max-h-[320px] min-h-[210px] space-y-3 overflow-y-auto overscroll-contain bg-[#f5f6f8] p-4"
             >
               {messages.map((m, idx) => (
                 <div

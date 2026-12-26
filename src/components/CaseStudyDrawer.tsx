@@ -62,7 +62,11 @@ export function CaseStudyDrawer({ study, onClose }: CaseStudyDrawerProps) {
             </div>
 
             {/* Scrollable Dossier Body */}
-            <div className="flex-1 overflow-y-auto px-6 py-6 space-y-7">
+            <div
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              className="flex-1 overflow-y-auto overscroll-contain px-6 py-6 space-y-7"
+            >
               {study.image && (
                 <div className="overflow-hidden rounded-lg border border-[#dfe3eb] bg-[#eceff4]">
                   <img

@@ -85,7 +85,11 @@ export function QuickJumpModal({
               </button>
             </div>
 
-            <div className="max-h-[60vh] overflow-y-auto p-3 space-y-4">
+            <div
+              data-lenis-prevent
+              onWheel={(e) => e.stopPropagation()}
+              className="max-h-[60vh] overflow-y-auto overscroll-contain p-3 space-y-4"
+            >
               {matchedStudies.length > 0 && (
                 <div>
                   <p className="px-2 pb-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6c7383]">
